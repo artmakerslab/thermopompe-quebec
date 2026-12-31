@@ -19,7 +19,7 @@
 </header>
 <main class="wrap">
 <article class="article">
-<div class="thumb thumb-product" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/products/mini-split-vs-systeme-central.svg')"></div>
+<div class="thumb thumb-product" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-mini-split-vs-systeme-central.jpg')"></div>
 <h1>Mini-split ou système central : que choisir au Québec ?</h1>
 <p>C'est LE dilemme de chaque propriétaire québécois qui envisage une thermopompe : installer des unités murales (mini-splits) ou convertir le système central existant en thermopompe centrale. Les deux fonctionnent excellemment au Québec — mais pas dans les mêmes maisons. Comparatif complet.</p>
 <h2>Les deux systèmes en bref</h2>
@@ -112,8 +112,8 @@
 <aside class="affil-box">
   <p class="affil-title">Voir les prix sur Amazon.ca</p>
   <ul>
-      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/mini-split-vs-systeme-central.svg" alt="Thermopompe mini-split" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=thermopompe+mini+split&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Thermopompe mini-split</a> <a class="affil-cta" href="https://www.amazon.ca/s?k=thermopompe+mini+split&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Voir le prix →</a></li>
-      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/mini-split-vs-systeme-central.svg" alt="Thermostat par zone" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=thermostat+zone+chauffage&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Thermostat par zone</a></li>
+      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-mini-split-vs-systeme-central.jpg" alt="Thermopompe mini-split" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=thermopompe+mini+split&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Thermopompe mini-split</a> <a class="affil-cta" href="https://www.amazon.ca/s?k=thermopompe+mini+split&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Voir le prix →</a></li>
+      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-mini-split-vs-systeme-central.jpg" alt="Thermostat par zone" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=thermostat+zone+chauffage&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Thermostat par zone</a></li>
   </ul>
   <p class="affil-disclosure">En tant qu'Associé Amazon, Thermopompe Québec touche une commission sur les achats qualifiés effectués via ces liens — sans surcoût pour vous.</p>
 </aside>
@@ -145,6 +145,27 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('visible'); });
+  }
+  var stats = document.querySelectorAll('.stat-num');
+  if (stats.length && 'IntersectionObserver' in window) {
+    var animateStat = function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target; return; }
+      var t0 = null;
+      var step = function (ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    var ioStats = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { animateStat(e.target); ioStats.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    stats.forEach(function (el) { ioStats.observe(el); });
   }
   var hero = document.querySelector('.hero');
   if (hero && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
