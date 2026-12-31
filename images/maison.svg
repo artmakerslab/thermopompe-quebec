@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="fondM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf6e8"/>
+      <stop offset="1" stop-color="#f3e2c4"/>
+    </linearGradient>
+    <linearGradient id="murM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ee"/>
+      <stop offset="1" stop-color="#e4dcc9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#fondM)"/>
+  <!-- Soleil -->
+  <circle cx="660" cy="130" r="56" fill="#ffd98a"/>
+  <g stroke="#ffd98a" stroke-width="8" stroke-linecap="round">
+    <path d="M660 44 v 26"/><path d="M660 190 v 26"/><path d="M574 130 h 26"/><path d="M720 130 h 26"/>
+    <path d="M599 69 l 18 18"/><path d="M703 173 l 18 18"/><path d="M721 69 l -18 18"/><path d="M617 173 l -18 18"/>
+  </g>
+  <!-- Maison -->
+  <rect x="220" y="360" width="360" height="220" fill="url(#murM)" stroke="#c9bda3" stroke-width="4"/>
+  <path d="M190 366 L 400 220 L 610 366 Z" fill="#0b5d4e"/>
+  <path d="M190 366 L 400 220 L 610 366 Z" fill="none" stroke="#ffffff" stroke-width="8"/>
+  <g fill="#ffcf6e" stroke="#8a6a2f" stroke-width="4">
+    <rect x="262" y="404" width="76" height="66" rx="5"/>
+    <rect x="462" y="404" width="76" height="66" rx="5"/>
+  </g>
+  <g stroke="#8a6a2f" stroke-width="4"><path d="M300 404 v 66 M262 437 h 76"/><path d="M500 404 v 66 M462 437 h 76"/></g>
+  <rect x="372" y="440" width="56" height="140" rx="7" fill="#7a4a26"/>
+  <circle cx="416" cy="512" r="5" fill="#ffd98a"/>
+  <!-- Sol -->
+  <path d="M0 580 H 800 V 800 H 0 Z" fill="#9cc48f"/>
+  <path d="M0 580 H 800 V 606 H 0 Z" fill="#8ab87c"/>
+  <!-- Ruban subvention / coche -->
+  <g>
+    <circle cx="620" cy="560" r="74" fill="#0b5d4e"/>
+    <path d="M588 560 l 24 26 l 46 -52" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Feuille d'érable stylisée -->
+  <path d="M150 640 l 14 34 l 34 -8 l -12 32 l 32 12 l -30 18 l 12 30 l -34 -10 l -10 34 l -10 -34 l -34 10 l 12 -30 l -30 -18 l 32 -12 l -12 -32 l 34 8 Z" fill="#c0392b" opacity="0.9" transform="scale(0.9) translate(20 40)"/>
+</svg>
