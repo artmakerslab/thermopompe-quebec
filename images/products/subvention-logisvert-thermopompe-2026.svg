@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-label="Subventions 2026">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d7a4f"/><stop offset="1" stop-color="#52b083"/></linearGradient></defs>
-  <rect width="480" height="320" rx="18" fill="url(#g)"/>
-  <circle cx="240" cy="140" r="84" fill="rgba(255,255,255,.16)"/>
-  <text x="240" y="182" font-size="104" text-anchor="middle">🏷</text>
-  <text x="240" y="284" font-size="27" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Subventions 2026</text>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fbf9"/><stop offset="1" stop-color="#dcebe4"/></linearGradient></defs>
+  <rect width="480" height="320" rx="16" fill="url(#bg)"/>
+  <circle cx="404" cy="44" r="96" fill="rgba(29,122,79,.07)"/>
+  <circle cx="60" cy="286" r="70" fill="rgba(29,122,79,.05)"/>
+  <path d="M138 152 l100 -64 l100 64 v78 h-200 z" fill="#ffffff" stroke="#0e5f4a" stroke-width="7" stroke-linejoin="round"/><path d="M298 96 q34 -26 44 -44 q-40 -2 -44 44" fill="#1d7a4f"/><circle cx="330" cy="192" r="34" fill="#f0b429"/><text x="330" y="203" font-size="32" text-anchor="middle" fill="#7a5200" font-family="Segoe UI,sans-serif" font-weight="700">%</text>
+  <text x="240" y="292" font-size="25" text-anchor="middle" fill="#14433a" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Subventions 2026</text>
 </svg>
