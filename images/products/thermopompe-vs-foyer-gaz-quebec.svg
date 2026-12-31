@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-label="Comparatif complet">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b6b28"/><stop offset="1" stop-color="#9c9c4a"/></linearGradient></defs>
-  <rect width="480" height="320" rx="18" fill="url(#g)"/>
-  <circle cx="240" cy="140" r="84" fill="rgba(255,255,255,.16)"/>
-  <text x="240" y="182" font-size="104" text-anchor="middle">⚖</text>
-  <text x="240" y="284" font-size="27" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Comparatif complet</text>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fbf9"/><stop offset="1" stop-color="#dcebe4"/></linearGradient></defs>
+  <rect width="480" height="320" rx="16" fill="url(#bg)"/>
+  <circle cx="404" cy="44" r="96" fill="rgba(29,122,79,.07)"/>
+  <circle cx="60" cy="286" r="70" fill="rgba(29,122,79,.05)"/>
+  <path d="M240 62 v168" stroke="#cfe3dc" stroke-width="6"/><path d="M172 202 q-32 -42 6 -72 q-6 26 14 34 q10 -18 4 -34 q36 26 18 72 z" fill="#e05252" opacity=".85"/><path d="M312 98 v60 M282 128 h60 M290 106 l44 44 M334 106 l-44 44" stroke="#4d94c4" stroke-width="6" stroke-linecap="round"/>
+  <text x="240" y="292" font-size="25" text-anchor="middle" fill="#14433a" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Comparatif complet</text>
 </svg>
