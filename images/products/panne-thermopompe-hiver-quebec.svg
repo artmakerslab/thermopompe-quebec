@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-label="Dépannage hiver">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e3a3a"/><stop offset="1" stop-color="#c06565"/></linearGradient></defs>
-  <rect width="480" height="320" rx="18" fill="url(#g)"/>
-  <circle cx="240" cy="140" r="84" fill="rgba(255,255,255,.16)"/>
-  <text x="240" y="182" font-size="104" text-anchor="middle">🛠</text>
-  <text x="240" y="284" font-size="27" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Dépannage hiver</text>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fbf9"/><stop offset="1" stop-color="#dcebe4"/></linearGradient></defs>
+  <rect width="480" height="320" rx="16" fill="url(#bg)"/>
+  <circle cx="404" cy="44" r="96" fill="rgba(29,122,79,.07)"/>
+  <circle cx="60" cy="286" r="70" fill="rgba(29,122,79,.05)"/>
+  <path d="M298 88 a40 40 0 1 0 22 66 l-16 -16 a18 18 0 1 1 -9 -29 z" fill="#ffffff" stroke="#0e5f4a" stroke-width="7" stroke-linejoin="round"/><path d="M292 166 L182 230" stroke="#0e5f4a" stroke-width="14" stroke-linecap="round"/><path d="M148 88 v44 M126 110 h44 M134 96 l28 28 M162 96 l-28 28" stroke="#4d94c4" stroke-width="6" stroke-linecap="round"/>
+  <text x="240" y="292" font-size="25" text-anchor="middle" fill="#14433a" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Dépannage hiver</text>
 </svg>
