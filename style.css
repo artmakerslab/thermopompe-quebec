@@ -98,6 +98,82 @@ ul.cards li.card p { margin: 0; color: #45505c; font-size: 0.95rem; }
 }
 .site-footer p { margin: 0; }
 
+/* ————————————————————————
+   Animations et immersion
+   ———————————————————————— */
+
+/* Barre de progression de lecture (pages article) */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: linear-gradient(90deg, #0b5d4e, #1fae8f);
+  z-index: 999; transition: width .08s linear;
+}
+
+/* Section héro (accueil) */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #0b5d4e 0%, #0e7a63 55%, #17967c 100%);
+  color: #fff; padding: 3rem 0 2.6rem; margin-bottom: 2rem;
+  animation: heroIn .8s ease-out both;
+}
+.hero .hero-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: .38; animation: slowZoom 24s ease-in-out infinite alternate;
+}
+.hero .wrap { position: relative; z-index: 2; }
+.hero h1 { color: #fff; margin: 0 0 .6rem; text-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.hero p { color: #e8f4f0; margin: 0; max-width: 38rem; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+/* Flocons de neige dans le héro */
+.hero .snowflake {
+  position: absolute; top: -12%; color: rgba(255,255,255,.85);
+  user-select: none; pointer-events: none; z-index: 1;
+  animation-name: snowFall; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+@keyframes snowFall {
+  0%   { top: -12%; transform: rotate(0deg); }
+  100% { top: 112%; transform: rotate(360deg); }
+}
+
+/* Cartes : survol + révélation au défilement */
+ul.cards li.card {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+ul.cards li.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(11, 93, 78, .15);
+  border-color: var(--accent);
+}
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+/* Décalage en cascade des cartes à l'apparition */
+ul.cards li.card.reveal:nth-child(2) { transition-delay: .07s; }
+ul.cards li.card.reveal:nth-child(3) { transition-delay: .14s; }
+ul.cards li.card.reveal:nth-child(4) { transition-delay: .21s; }
+ul.cards li.card.reveal:nth-child(5) { transition-delay: .28s; }
+ul.cards li.card.reveal:nth-child(n+6) { transition-delay: .35s; }
+
+/* Vignette d'article (images) */
+.thumb {
+  height: 150px; border-radius: 6px; margin-bottom: .8rem;
+  background: linear-gradient(120deg, var(--accent-clair), #cfe3dc);
+  background-size: cover; background-position: center;
+  transition: transform .3s ease;
+}
+ul.cards li.card:hover .thumb { transform: scale(1.015); }
+
+/* Respects de prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero { animation: none; }
+  .hero .hero-bg { animation: none; }
+  .hero .snowflake { display: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  ul.cards li.card, ul.cards li.card .thumb { transition: none; }
+}
+
 /* Mobile */
 @media (max-width: 600px) {
   html { font-size: 16px; }
