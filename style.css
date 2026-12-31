@@ -205,3 +205,7 @@ ul.cards li.card:hover .thumb { transform: scale(1.015); }
 @media (max-width: 768px), (prefers-reduced-motion: reduce) {
   .hero .hero-bg, .parallax-band { background-attachment: scroll; }
 }
+
+/* ---------- Cycle 17 : cadres illustrés au ratio exact (3:2) ---------- */
+.cards .thumb.thumb-product { max-width: 225px; height: 150px; margin-left: auto; margin-right: auto; display: block; }
+.article .thumb.thumb-product { max-width: 450px; height: 300px; margin-left: auto; margin-right: auto; display: block; border-radius: 12px; box-shadow: 0 6px 18px rgba(11, 93, 78, .12); }
