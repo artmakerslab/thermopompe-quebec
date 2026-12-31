@@ -19,7 +19,7 @@
 </header>
 <main class="wrap">
 <article class="article">
-<div class="thumb thumb-product" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/products/generateur-thermopompe-quebec.svg')"></div>
+<div class="thumb thumb-product" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-generateur-thermopompe-quebec.jpg')"></div>
 <h1>Thermopompe et générateur : le branchement sûr en cas de panne de courant (Québec)</h1>
 <p>Panne de courant à -18 °C en janvier, et la question arrive : « est-ce que je peux faire tourner la thermopompe sur le générateur, ou est-ce que je vais le noyer ? » Réponse courte : <strong>oui, souvent — à condition de bien choisir la puissance, le mode de branchement et ce qu'on allume en plus</strong>. Réponse longue, avec les chiffres et le checklist : voici tout.</p>
 <h2>D'abord : la thermopompe avale-t-elle trop de puissance ?</h2>
@@ -63,8 +63,8 @@
 <aside class="affil-box">
   <p class="affil-title">Voir les prix sur Amazon.ca</p>
   <ul>
-      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/generateur-thermopompe-quebec.svg" alt="Générateur inverter portable" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=generateur+inverter+portable&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Générateur inverter portable</a> <a class="affil-cta" href="https://www.amazon.ca/s?k=generateur+inverter+portable&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Voir le prix →</a></li>
-      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/generateur-thermopompe-quebec.svg" alt="Interrupteur de transfert (transfer switch)" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=transfer+switch+generateur&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Interrupteur de transfert (transfer switch)</a></li>
+      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-generateur-thermopompe-quebec.jpg" alt="Générateur inverter portable" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=generateur+inverter+portable&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Générateur inverter portable</a> <a class="affil-cta" href="https://www.amazon.ca/s?k=generateur+inverter+portable&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Voir le prix →</a></li>
+      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-generateur-thermopompe-quebec.jpg" alt="Interrupteur de transfert (transfer switch)" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=transfer+switch+generateur&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Interrupteur de transfert (transfer switch)</a></li>
   </ul>
   <p class="affil-disclosure">En tant qu'Associé Amazon, Thermopompe Québec touche une commission sur les achats qualifiés effectués via ces liens — sans surcoût pour vous.</p>
 </aside>
@@ -96,6 +96,27 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('visible'); });
+  }
+  var stats = document.querySelectorAll('.stat-num');
+  if (stats.length && 'IntersectionObserver' in window) {
+    var animateStat = function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target; return; }
+      var t0 = null;
+      var step = function (ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    var ioStats = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { animateStat(e.target); ioStats.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    stats.forEach(function (el) { ioStats.observe(el); });
   }
   var hero = document.querySelector('.hero');
   if (hero && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
