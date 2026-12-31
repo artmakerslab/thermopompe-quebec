@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-label="Thermostat par zone">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3a8e"/><stop offset="1" stop-color="#8465c0"/></linearGradient></defs>
-  <rect width="480" height="320" rx="18" fill="url(#g)"/>
-  <circle cx="240" cy="140" r="84" fill="rgba(255,255,255,.16)"/>
-  <text x="240" y="182" font-size="104" text-anchor="middle">🎛</text>
-  <text x="240" y="284" font-size="27" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Thermostat par zone</text>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fbf9"/><stop offset="1" stop-color="#dcebe4"/></linearGradient></defs>
+  <rect width="480" height="320" rx="16" fill="url(#bg)"/>
+  <circle cx="404" cy="44" r="96" fill="rgba(29,122,79,.07)"/>
+  <circle cx="60" cy="286" r="70" fill="rgba(29,122,79,.05)"/>
+  <path d="M150 62 l90 -30 l90 30" stroke="#0e5f4a" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="120" y="92" width="240" height="138" rx="12" fill="#ffffff" stroke="#0e5f4a" stroke-width="7"/><path d="M240 92 v138" stroke="#0e5f4a" stroke-width="6"/><circle cx="180" cy="160" r="14" fill="#1d7a4f"/><circle cx="300" cy="160" r="14" fill="#f0b429"/>
+  <text x="240" y="292" font-size="25" text-anchor="middle" fill="#14433a" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Thermostat par zone</text>
 </svg>
