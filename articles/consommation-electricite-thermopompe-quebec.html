@@ -19,7 +19,7 @@
 </header>
 <main class="wrap">
 <article class="article">
-<div class="thumb thumb-product" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/products/consommation-electricite-thermopompe-quebec.svg')"></div>
+<div class="thumb thumb-product" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-consommation-electricite-thermopompe-quebec.jpg')"></div>
 <h1>Combien consomme une thermopompe ? Les calculs réels d'électricité au Québec</h1>
 <p>« Une thermopompe, ça doit faire exploser la facture. » La peur la plus répandue — et la plus facile à vérifier. La consommation réelle d'une thermopompe dépend de trois chiffres que vous pouvez connaître avant l'achat : le <strong>coefficient de performance</strong> de l'appareil, le <strong>besoin de chaleur</strong> de la maison, et le <strong>tarif</strong> Hydro-Québec sous lequel vous chauffe. Voici le calcul complet, avec les ordres de grandeur pour une maison type.</p>
 <h2>Les trois facteurs qui décident de la facture</h2>
@@ -87,8 +87,8 @@
 <aside class="affil-box">
   <p class="affil-title">Voir les prix sur Amazon.ca</p>
   <ul>
-      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/consommation-electricite-thermopompe-quebec.svg" alt="Thermopompe mini-split inverter" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=thermopompe+mini+split+inverter&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Thermopompe mini-split inverter</a> <a class="affil-cta" href="https://www.amazon.ca/s?k=thermopompe+mini+split+inverter&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Voir le prix →</a></li>
-      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/consommation-electricite-thermopompe-quebec.svg" alt="Prise connectée avec minuteur" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=prise+connectee+minuteur&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Prise connectée avec minuteur</a></li>
+      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-consommation-electricite-thermopompe-quebec.jpg" alt="Thermopompe mini-split inverter" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=thermopompe+mini+split+inverter&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Thermopompe mini-split inverter</a> <a class="affil-cta" href="https://www.amazon.ca/s?k=thermopompe+mini+split+inverter&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Voir le prix →</a></li>
+      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-consommation-electricite-thermopompe-quebec.jpg" alt="Prise connectée avec minuteur" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=prise+connectee+minuteur&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Prise connectée avec minuteur</a></li>
   </ul>
   <p class="affil-disclosure">En tant qu'Associé Amazon, Thermopompe Québec touche une commission sur les achats qualifiés effectués via ces liens — sans surcoût pour vous.</p>
 </aside>
@@ -120,6 +120,27 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('visible'); });
+  }
+  var stats = document.querySelectorAll('.stat-num');
+  if (stats.length && 'IntersectionObserver' in window) {
+    var animateStat = function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target; return; }
+      var t0 = null;
+      var step = function (ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    var ioStats = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { animateStat(e.target); ioStats.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    stats.forEach(function (el) { ioStats.observe(el); });
   }
   var hero = document.querySelector('.hero');
   if (hero && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
