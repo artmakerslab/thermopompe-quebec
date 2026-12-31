@@ -27,10 +27,19 @@
     programmes d'aide (LogisVert, crédit fédéral, Hydro-Québec), comparatifs et erreurs à éviter.</p>
   </div>
 </section>
-<section class="parallax-band" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/maison.webp')">
+<section class="parallax-band parallax-banner" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/hero.webp')">
   <div class="wrap">
-    <blockquote>« Une thermopompe bien choisie, c'est des centaines de dollars par année en moins sur la facture — et du confort dans les deux sens, été comme hiver. »</blockquote>
-    <p class="parallax-src">Guide indépendant — coûts réels et subventions 2026, Québec</p>
+    <h2>Coûts réels, subventions 2026 et guides d'achat sans langue de bois</h2>
+    <p>Thermopompe, solaire, isolation : les chiffres vérifiés pour une maison québécoise — et les bons produits pour bien faire les travaux.</p>
+    <a class="cta-banner" href="articles/cout-thermopompe-quebec-2026.html">Voir le guide des coûts 2026 →</a>
+  </div>
+</section>
+<section class="stats-band" aria-label="Chiffres clés du site">
+  <div class="wrap stats-grid">
+    <div class="stat"><span class="stat-num" data-count="16">0</span><span class="stat-label">guides indépendants publiés</span></div>
+    <div class="stat"><span class="stat-num" data-count="5">0</span><span class="stat-label">programmes de subventions suivis</span></div>
+    <div class="stat"><span class="stat-num" data-count="100">0</span><span class="stat-label">% indépendant — sans pub invasive</span></div>
+    <div class="stat"><span class="stat-num" data-count="12">0</span><span class="stat-label">mises à jour des subventions par an</span></div>
   </div>
 </section>
 <section>
@@ -145,6 +154,27 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('visible'); });
+  }
+  var stats = document.querySelectorAll('.stat-num');
+  if (stats.length && 'IntersectionObserver' in window) {
+    var animateStat = function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target; return; }
+      var t0 = null;
+      var step = function (ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    var ioStats = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { animateStat(e.target); ioStats.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    stats.forEach(function (el) { ioStats.observe(el); });
   }
   var hero = document.querySelector('.hero');
   if (hero && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
