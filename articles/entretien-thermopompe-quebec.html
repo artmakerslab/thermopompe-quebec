@@ -19,7 +19,7 @@
 </header>
 <main class="wrap">
 <article class="article">
-<div class="thumb thumb-product" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/products/entretien-thermopompe-quebec.svg')"></div>
+<div class="thumb thumb-product" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-entretien-thermopompe-quebec.jpg')"></div>
 <h1>Entretien annuel de la thermopompe : la checklist complète du propriétaire (Québec)</h1>
 <p>Une thermopompe bien entretenue travaille 15 à 20 ans; négligée, elle décroche à 10 ans et consomme 10 à 25 % de kWh en plus. La bonne nouvelle : <strong>l'essentiel de l'entretien tient dans deux heures par an</strong> — une heure au printemps, une heure à l'automne — et aucune compétence de plombier. Voici la checklist, saison par saison, avec ce qui se fait soi-même et ce qui se confie à un pro.</p>
 <h2>Pourquoi l'entretien compte double au Québec</h2>
@@ -55,8 +55,8 @@
 <aside class="affil-box">
   <p class="affil-title">Voir les prix sur Amazon.ca</p>
   <ul>
-      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/entretien-thermopompe-quebec.svg" alt="Nettoyant serpentins" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=nettoyant+serpentins&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Nettoyant serpentins</a> <a class="affil-cta" href="https://www.amazon.ca/s?k=nettoyant+serpentins&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Voir le prix →</a></li>
-      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/entretien-thermopompe-quebec.svg" alt="Filtres à air compatibles" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=filtres+a+air+thermopompe&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Filtres à air compatibles</a></li>
+      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-entretien-thermopompe-quebec.jpg" alt="Nettoyant serpentins" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=nettoyant+serpentins&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Nettoyant serpentins</a> <a class="affil-cta" href="https://www.amazon.ca/s?k=nettoyant+serpentins&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Voir le prix →</a></li>
+      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-entretien-thermopompe-quebec.jpg" alt="Filtres à air compatibles" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=filtres+a+air+thermopompe&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Filtres à air compatibles</a></li>
   </ul>
   <p class="affil-disclosure">En tant qu'Associé Amazon, Thermopompe Québec touche une commission sur les achats qualifiés effectués via ces liens — sans surcoût pour vous.</p>
 </aside>
@@ -88,6 +88,27 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('visible'); });
+  }
+  var stats = document.querySelectorAll('.stat-num');
+  if (stats.length && 'IntersectionObserver' in window) {
+    var animateStat = function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target; return; }
+      var t0 = null;
+      var step = function (ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    var ioStats = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { animateStat(e.target); ioStats.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    stats.forEach(function (el) { ioStats.observe(el); });
   }
   var hero = document.querySelector('.hero');
   if (hero && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
