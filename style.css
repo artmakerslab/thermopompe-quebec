@@ -186,3 +186,22 @@ ul.cards li.card:hover .thumb { transform: scale(1.015); }
 .affil-box li { margin: .3rem 0; }
 .affil-box a { color: #14603d; text-decoration: underline; }
 .affil-disclosure { font-size: .8rem; color: #5b6b60; margin: .6rem 0 0; }
+
+/* ---------- Cycle 16 : miniatures produit, CTA, parallax ---------- */
+.affil-box ul { padding-left: 0; list-style: none; }
+.affil-item { display: flex; align-items: center; gap: .7rem; margin: .55rem 0; }
+.affil-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid #cfe6d8; background: #fff; flex: 0 0 auto; }
+.affil-link { font-weight: 600; color: #14603d; }
+.affil-cta { margin-left: auto; flex: 0 0 auto; background: #1d7a4f; color: #fff !important; padding: .45rem .95rem; border-radius: 999px; text-decoration: none !important; font-weight: 700; font-size: .9rem; box-shadow: 0 3px 10px rgba(29,122,79,.28); transition: transform .15s ease, box-shadow .15s ease; }
+.affil-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(29,122,79,.36); }
+.thumb-product { background-color: #fff; background-size: contain; background-repeat: no-repeat; background-position: center; }
+/* Parallax : héro + bandeau citation */
+.hero .hero-bg { background-attachment: fixed; }
+.parallax-band { position: relative; margin: 2.6rem 0; padding: 3.4rem 0; background-size: cover; background-position: center; background-attachment: fixed; }
+.parallax-band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(9,61,51,.82), rgba(14,122,99,.72)); }
+.parallax-band .wrap { position: relative; z-index: 1; }
+.parallax-band blockquote { margin: 0; color: #fff; font-size: 1.25rem; line-height: 1.55; font-style: italic; max-width: 46rem; text-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.parallax-src { color: #cfe6d8; margin: .8rem 0 0; font-size: .85rem; }
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .hero .hero-bg, .parallax-band { background-attachment: scroll; }
+}
