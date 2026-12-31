@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://artmakerslab.github.io/thermopompe-quebec/sitemap.xml
+
