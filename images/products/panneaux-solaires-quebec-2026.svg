@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-label="Solaire photovoltaïque">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c07a00"/><stop offset="1" stop-color="#e8a832"/></linearGradient></defs>
-  <rect width="480" height="320" rx="18" fill="url(#g)"/>
-  <circle cx="240" cy="140" r="84" fill="rgba(255,255,255,.16)"/>
-  <text x="240" y="182" font-size="104" text-anchor="middle">☀</text>
-  <text x="240" y="284" font-size="27" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Solaire photovoltaïque</text>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fbf9"/><stop offset="1" stop-color="#dcebe4"/></linearGradient></defs>
+  <rect width="480" height="320" rx="16" fill="url(#bg)"/>
+  <circle cx="404" cy="44" r="96" fill="rgba(29,122,79,.07)"/>
+  <circle cx="60" cy="286" r="70" fill="rgba(29,122,79,.05)"/>
+  <path d="M118 212 l72 -92 h140 l72 92 z" fill="#ffffff" stroke="#0e5f4a" stroke-width="7" stroke-linejoin="round"/><path d="M172 200 l40 -60 M222 200 l30 -60 M272 200 l20 -60 M322 200 l10 -60 M152 172 h160 M140 192 h184" stroke="#1d7a4f" stroke-width="5" opacity=".8"/><circle cx="386" cy="72" r="24" fill="#f0b429"/><path d="M386 36 v-12 M386 108 v12 M350 72 h-12 M422 72 h12 M360 46 l-9 -9 M412 46 l9 -9 M360 98 l-9 9 M412 98 l9 9" stroke="#f0b429" stroke-width="6" stroke-linecap="round"/>
+  <text x="240" y="292" font-size="25" text-anchor="middle" fill="#14433a" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Solaire photovoltaïque</text>
 </svg>
