@@ -19,7 +19,7 @@
 </header>
 <main class="wrap">
 <article class="article">
-<div class="thumb thumb-product" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/products/thermopompe-moins-25-quebec.svg')"></div>
+<div class="thumb thumb-product" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-thermopompe-moins-25-quebec.jpg')"></div>
 <h1>Thermopompe à −25 °C : capacité réelle, point d'équilibre et préparation (Québec)</h1>
 <p>« Ma voisine dit que sa thermopompe ne marche plus en dessous de moins vingt. » C'est l'objection numéro un au Québec — et elle est à la fois vraie et fausse. Vraie : la <strong>capacité</strong> d'une thermopompe chute avec le froid. Fausse : l'air à −25 °C contient encore de la chaleur extractible, et la plupart des appareils modernes chauffent jusqu'à ce seuil sans appoint. Voici comment lire ces limites avant d'acheter ou de survivre à la prochaine vague de froid.</p>
 <h2>L'air froid n'est pas vide de chaleur</h2>
@@ -61,8 +61,8 @@
 <aside class="affil-box">
   <p class="affil-title">Voir les prix sur Amazon.ca</p>
   <ul>
-      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/thermopompe-moins-25-quebec.svg" alt="Thermopompe cold climate" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=thermopompe+cold+climate&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Thermopompe cold climate</a> <a class="affil-cta" href="https://www.amazon.ca/s?k=thermopompe+cold+climate&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Voir le prix →</a></li>
-      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/thermopompe-moins-25-quebec.svg" alt="Thermostat compatible grand froid" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=thermostat+intelligent&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Thermostat compatible grand froid</a></li>
+      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-thermopompe-moins-25-quebec.jpg" alt="Thermopompe cold climate" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=thermopompe+cold+climate&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Thermopompe cold climate</a> <a class="affil-cta" href="https://www.amazon.ca/s?k=thermopompe+cold+climate&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Voir le prix →</a></li>
+      <li class="affil-item"><img class="affil-thumb" src="https://artmakerslab.github.io/thermopompe-quebec/images/products/photo-thermopompe-moins-25-quebec.jpg" alt="Thermostat compatible grand froid" loading="lazy" referrerpolicy="no-referrer"><a class="affil-link" href="https://www.amazon.ca/s?k=thermostat+intelligent&tag=artmakersla0d-20" rel="nofollow sponsored" target="_blank">Thermostat compatible grand froid</a></li>
   </ul>
   <p class="affil-disclosure">En tant qu'Associé Amazon, Thermopompe Québec touche une commission sur les achats qualifiés effectués via ces liens — sans surcoût pour vous.</p>
 </aside>
@@ -94,6 +94,27 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('visible'); });
+  }
+  var stats = document.querySelectorAll('.stat-num');
+  if (stats.length && 'IntersectionObserver' in window) {
+    var animateStat = function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target; return; }
+      var t0 = null;
+      var step = function (ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    var ioStats = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { animateStat(e.target); ioStats.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    stats.forEach(function (el) { ioStats.observe(el); });
   }
   var hero = document.querySelector('.hero');
   if (hero && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
