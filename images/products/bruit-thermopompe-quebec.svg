@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-label="Housse et silent-blocs">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5a6a"/><stop offset="1" stop-color="#7d8fa3"/></linearGradient></defs>
-  <rect width="480" height="320" rx="18" fill="url(#g)"/>
-  <circle cx="240" cy="140" r="84" fill="rgba(255,255,255,.16)"/>
-  <text x="240" y="182" font-size="104" text-anchor="middle">🔇</text>
-  <text x="240" y="284" font-size="27" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Housse et silent-blocs</text>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fbf9"/><stop offset="1" stop-color="#dcebe4"/></linearGradient></defs>
+  <rect width="480" height="320" rx="16" fill="url(#bg)"/>
+  <circle cx="404" cy="44" r="96" fill="rgba(29,122,79,.07)"/>
+  <circle cx="60" cy="286" r="70" fill="rgba(29,122,79,.05)"/>
+  <rect x="130" y="115" width="220" height="105" rx="16" fill="#ffffff" stroke="#0e5f4a" stroke-width="7"/><path d="M118 115 q30 -34 60 -10 q26 -26 56 -6 q30 -22 62 2 q26 -18 66 14" fill="#eaf3fb" stroke="#7d8fa3" stroke-width="6" stroke-linecap="round"/><circle cx="185" cy="168" r="26" fill="none" stroke="#0e5f4a" stroke-width="6"/><path d="M300 152 l42 42 M342 152 l-42 42" stroke="#e05252" stroke-width="7" stroke-linecap="round"/>
+  <text x="240" y="292" font-size="25" text-anchor="middle" fill="#14433a" font-family="Segoe UI, Verdana, sans-serif" font-weight="600">Housse et silent-blocs</text>
 </svg>
