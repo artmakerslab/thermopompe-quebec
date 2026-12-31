@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://artmakerslab.github.io/thermopompe-quebec/style.css">
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 <header class="site-header">
   <div class="wrap">
     <a class="site-title" href="https://artmakerslab.github.io/thermopompe-quebec/index.html">Thermopompe Québec</a>
@@ -17,51 +18,55 @@
   </div>
 </header>
 <main class="wrap">
-<section class="intro">
-  <p>Bienvenue sur <strong>Thermopompe Québec</strong> : des guides indépendants et à jour pour
-  choisir, subventionner et installer une thermopompe dans une maison québécoise — coûts réels,
-  programmes d'aide (LogisVert, crédit fédéral, Hydro-Québec), comparatifs et erreurs à éviter.</p>
+<section class="hero">
+  <div class="hero-bg" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/hero.jpg')"></div>
+  <div class="wrap">
+    <h1>Thermopompe au Québec : coûts, subventions et guides 2026</h1>
+    <p>Bienvenue sur <strong>Thermopompe Québec</strong> : des guides indépendants et à jour pour
+    choisir, subventionner et installer une thermopompe dans une maison québécoise — coûts réels,
+    programmes d'aide (LogisVert, crédit fédéral, Hydro-Québec), comparatifs et erreurs à éviter.</p>
+  </div>
 </section>
 <section>
   <h2>Tous les guides</h2>
   <ul class="cards">
-      <li class="card">
+      <li class="card reveal">
         <h2><a href="articles/chauffe-eau-thermodynamique-quebec.html">Chauffe-eau thermodynamique au Québec : coûts, subventions et valeur réelle (2026)</a></h2>
         <p>Prix, subventions, économies et limites du chauffe-eau thermodynamique au Québec en 2026 : vaut-il vraiment la peine pour votre maison ?</p>
       </li>
-      <li class="card">
+      <li class="card reveal">
         <h2><a href="articles/comment-choisir-thermopompe-quebec.html">Comment choisir sa thermopompe au Québec ? Guide 2026</a></h2>
         <p>Taille, BTU, SEER, marques fiables, questions à poser : le guide d'achat complet pour bien choisir sa thermopompe au Québec en 2026.</p>
       </li>
-      <li class="card">
+      <li class="card reveal">
         <h2><a href="articles/geothermie-residentielle-quebec.html">Géothermie résidentielle au Québec : vaut-elle vraiment le surcoût ? (2026)</a></h2>
         <p>Coût, subventions, économies et durée de vie de la géothermie résidentielle au Québec : le comparatif honnête face à la thermopompe air-air en 2026.</p>
       </li>
-      <li class="card">
+      <li class="card reveal">
         <h2><a href="articles/cout-thermopompe-quebec-2026.html">Thermopompe au Québec : le vrai coût en 2026 (guide complet)</a></h2>
         <p>Prix d'achat, installation, subventions et retour sur investissement : le guide complet du coût réel d'une thermopompe au Québec en 2026.</p>
       </li>
-      <li class="card">
+      <li class="card reveal">
         <h2><a href="articles/isolation-maison-ancienne-quebec.html">Isoler une maison ancienne au Québec : priorités, coûts et subventions (2026)</a></h2>
         <p>Par où commencer, combien ça coûte et quelles subventions pour isoler une maison ancienne au Québec en 2026 ? Le guide pratique par priorités.</p>
       </li>
-      <li class="card">
+      <li class="card reveal">
         <h2><a href="articles/mini-split-vs-systeme-central.html">Mini-split ou système central : que choisir au Québec ?</a></h2>
         <p>Mini-split ou thermopompe centrale : comparatif coût, installation, efficacité et confort pour les maisons québécoises. Verdicts par type de maison.</p>
       </li>
-      <li class="card">
+      <li class="card reveal">
         <h2><a href="articles/panne-thermopompe-hiver-quebec.html">Thermopompe en panne par grand froid : dépannage et quand appeler un pro (Québec)</a></h2>
         <p>Thermopompe qui givre, ne chauffe pas ou fait du bruit en plein hiver : les vérifications à faire soi-même et les signes qui exigent un professionnel.</p>
       </li>
-      <li class="card">
+      <li class="card reveal">
         <h2><a href="articles/subvention-logisvert-thermopompe-2026.html">Subvention LogisVert thermopompe : guide des aides 2026</a></h2>
         <p>LogisVert 2026 : jusqu'à 7 840 $ pour une thermopompe air-air au Québec. Qui est admissible, quels montants, quelles démarches, quels cumuls possibles.</p>
       </li>
-      <li class="card">
+      <li class="card reveal">
         <h2><a href="articles/thermopompe-vs-foyer-gaz-quebec.html">Thermopompe vs foyer au gaz au Québec : comparatif honnête</a></h2>
         <p>Thermopompe ou foyer au gaz au Québec ? Comparatif complet des coûts d'achat, de fonctionnement et du confort, avec un verdict selon votre profil.</p>
       </li>
-      <li class="card">
+      <li class="card reveal">
         <h2><a href="articles/meilleurs-thermostats-thermopompe-quebec.html">Meilleurs thermostats et contrôle intelligent pour thermopompe au Québec (2026)</a></h2>
         <p>Quel thermostat choisir pour une thermopompe au Québec en 2026 ? Compatibilité, dégivrage, chaleur d'appoint et modèles recommandés.</p>
       </li>
@@ -74,5 +79,42 @@
     <a href="https://artmakerslab.github.io/thermopompe-quebec/a-propos.html">À propos</a> · <a href="https://artmakerslab.github.io/thermopompe-quebec/confidentialite.html">Confidentialité</a></p>
   </div>
 </footer>
+<script>
+(function () {
+  var bar = document.getElementById('progressBar');
+  if (bar) {
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    }, { passive: true });
+  }
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('visible'); });
+  }
+  var hero = document.querySelector('.hero');
+  if (hero && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    for (var i = 0; i < 14; i++) {
+      var s = document.createElement('span');
+      s.className = 'snowflake';
+      s.textContent = '\u2744';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.fontSize = (8 + Math.random() * 14) + 'px';
+      s.style.opacity = (0.3 + Math.random() * 0.5).toFixed(2);
+      s.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
+      s.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
+      hero.appendChild(s);
+    }
+  }
+})();
+</script>
 </body>
 </html>
