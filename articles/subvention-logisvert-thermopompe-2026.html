@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://artmakerslab.github.io/thermopompe-quebec/style.css">
 </head>
 <body>
+<div class="progress-bar" id="progressBar"></div>
 <header class="site-header">
   <div class="wrap">
     <a class="site-title" href="https://artmakerslab.github.io/thermopompe-quebec/index.html">Thermopompe Québec</a>
@@ -18,6 +19,7 @@
 </header>
 <main class="wrap">
 <article class="article">
+<div class="thumb" style="background-image:url('https://artmakerslab.github.io/thermopompe-quebec/images/maison.jpg')"></div>
 <h1>Subvention LogisVert thermopompe : guide des aides 2026</h1>
 <p>LogisVert est le grand programme québécois de subventions pour les rénos écoénergétiques. Pour une thermopompe, il peut couvrir jusqu'à 7 840 $ — l'aide la plus généreuse du marché canadien francophone pour cet équipement. Voici comment fonctionne le programme, qui y a droit et surtout dans quel ordre faire les démarches pour maximiser le montant.</p>
 <h2>Ce que couvre LogisVert en 2026</h2>
@@ -104,5 +106,42 @@
     <a href="https://artmakerslab.github.io/thermopompe-quebec/a-propos.html">À propos</a> · <a href="https://artmakerslab.github.io/thermopompe-quebec/confidentialite.html">Confidentialité</a></p>
   </div>
 </footer>
+<script>
+(function () {
+  var bar = document.getElementById('progressBar');
+  if (bar) {
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    }, { passive: true });
+  }
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('visible'); });
+  }
+  var hero = document.querySelector('.hero');
+  if (hero && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    for (var i = 0; i < 14; i++) {
+      var s = document.createElement('span');
+      s.className = 'snowflake';
+      s.textContent = '\u2744';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.fontSize = (8 + Math.random() * 14) + 'px';
+      s.style.opacity = (0.3 + Math.random() * 0.5).toFixed(2);
+      s.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
+      s.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
+      hero.appendChild(s);
+    }
+  }
+})();
+</script>
 </body>
 </html>
