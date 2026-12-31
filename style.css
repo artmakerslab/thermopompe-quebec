@@ -1,0 +1,105 @@
+/* style.css — Thermopompe Québec. Sobre, responsive, sans dépendance externe. */
+:root {
+  --encre: #1c2733;
+  --fond: #fbfaf7;
+  --carte: #ffffff;
+  --accent: #0b5d4e;      /* vert sombre, bon contraste sur fond clair */
+  --accent-clair: #e6f0ed;
+  --liens: #0b5d4e;
+  --bordure: #d8d4cc;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--encre);
+  background: var(--fond);
+  line-height: 1.65;
+}
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+
+/* En-tête */
+.site-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.9rem 0;
+  border-bottom: 4px solid #08453a;
+}
+.site-header .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.site-title {
+  color: #fff; text-decoration: none;
+  font-family: Verdana, Geneva, sans-serif;
+  font-weight: 700; font-size: 1.2rem; letter-spacing: 0.02em;
+}
+.site-header nav a { color: #d9ebe6; text-decoration: none; font-family: Verdana, sans-serif; font-size: 0.9rem; }
+.site-header nav a:hover { color: #fff; text-decoration: underline; }
+
+/* Contenu */
+main { padding: 2rem 0 3rem; }
+h1 {
+  font-size: 1.9rem; line-height: 1.25; margin: 0 0 1.2rem;
+  font-family: Verdana, Geneva, sans-serif; color: var(--accent);
+}
+h2 {
+  font-size: 1.3rem; margin: 2rem 0 0.6rem;
+  font-family: Verdana, Geneva, sans-serif; color: var(--encre);
+  border-bottom: 2px solid var(--accent-clair); padding-bottom: 0.25rem;
+}
+h3 { font-size: 1.08rem; margin: 1.5rem 0 0.5rem; font-family: Verdana, sans-serif; }
+a { color: var(--liens); }
+a:hover { color: #08453a; }
+
+/* Listes et paragraphes */
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+li { margin-bottom: 0.35rem; }
+.note { color: #5a6672; font-size: 0.92rem; border-left: 3px solid var(--bordure); padding-left: 0.8rem; }
+
+/* Citation */
+blockquote {
+  margin: 1rem 0 1.4rem; padding: 0.6rem 1rem;
+  background: var(--accent-clair); border-left: 4px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+blockquote p { margin: 0; }
+
+/* Tableaux responsives */
+table {
+  width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+  font-family: Verdana, sans-serif; font-size: 0.88rem; background: var(--carte);
+  display: block; overflow-x: auto;
+}
+th, td { border: 1px solid var(--bordure); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+th { background: var(--accent-clair); color: var(--accent); }
+
+/* Page d'accueil */
+.intro {
+  background: var(--carte); border: 1px solid var(--bordure);
+  border-left: 5px solid var(--accent); border-radius: 6px;
+  padding: 1rem 1.25rem; margin-bottom: 2rem;
+}
+ul.cards { list-style: none; padding: 0; margin: 0; }
+ul.cards li.card {
+  background: var(--carte); border: 1px solid var(--bordure); border-radius: 6px;
+  padding: 1rem 1.25rem; margin-bottom: 1rem;
+}
+ul.cards li.card h2 {
+  margin: 0 0 0.4rem; border: none; padding: 0; font-size: 1.15rem;
+}
+ul.cards li.card h2 a { text-decoration: none; }
+ul.cards li.card h2 a:hover { text-decoration: underline; }
+ul.cards li.card p { margin: 0; color: #45505c; font-size: 0.95rem; }
+
+/* Pied de page */
+.site-footer {
+  border-top: 1px solid var(--bordure); background: #f1efe9;
+  padding: 1.2rem 0; font-size: 0.85rem; color: #5a6672;
+}
+.site-footer p { margin: 0; }
+
+/* Mobile */
+@media (max-width: 600px) {
+  html { font-size: 16px; }
+  h1 { font-size: 1.55rem; }
+}
