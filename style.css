@@ -209,3 +209,16 @@ ul.cards li.card:hover .thumb { transform: scale(1.015); }
 /* ---------- Cycle 17 : cadres illustrés au ratio exact (3:2) ---------- */
 .cards .thumb.thumb-product { max-width: 225px; height: 150px; margin-left: auto; margin-right: auto; display: block; }
 .article .thumb.thumb-product { max-width: 450px; height: 300px; margin-left: auto; margin-right: auto; display: block; border-radius: 12px; box-shadow: 0 6px 18px rgba(11, 93, 78, .12); }
+
+/* ---------- Cycle 18 : bannière parallax pleine largeur + stats animées ---------- */
+.parallax-banner { min-height: 340px; display: flex; align-items: center; }
+.parallax-banner h2 { color: #fff; font-size: 1.7rem; margin: 0 0 .6rem; max-width: 44rem; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.parallax-banner p { color: #e8f4f0; max-width: 44rem; margin: 0 0 1.1rem; }
+.cta-banner { display: inline-block; background: #f0b429; color: #4a3600 !important; font-weight: 700; padding: .7rem 1.3rem; border-radius: 999px; text-decoration: none !important; box-shadow: 0 4px 14px rgba(0,0,0,.25); transition: transform .15s ease; }
+.cta-banner:hover { transform: translateY(-2px); }
+.stats-band { background: #0b3d33; padding: 2.2rem 0; margin: 2.6rem 0; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; text-align: center; }
+.stat { display: flex; flex-direction: column; gap: .3rem; }
+.stat-num { font-size: 2.4rem; font-weight: 800; color: #f0b429; line-height: 1; }
+.stat-label { color: #cfe6d8; font-size: .9rem; }
+@media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
