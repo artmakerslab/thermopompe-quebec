@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d2130"/>
+      <stop offset="0.6" stop-color="#15394e"/>
+      <stop offset="1" stop-color="#1d4a5e"/>
+    </linearGradient>
+    <linearGradient id="mur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4efe4"/>
+      <stop offset="1" stop-color="#ddd5c4"/>
+    </linearGradient>
+    <radialGradient id="lueur" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Ciel -->
+  <rect width="1600" height="600" fill="url(#ciel)"/>
+  <circle cx="1290" cy="95" r="34" fill="#f6f1e2" opacity="0.9"/>
+  <circle cx="1278" cy="88" r="30" fill="#15394e" opacity="0.55"/>
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="120" cy="70" r="2.2"/><circle cx="320" cy="140" r="1.6"/><circle cx="520" cy="60" r="2"/>
+    <circle cx="760" cy="120" r="1.5"/><circle cx="980" cy="70" r="2.2"/><circle cx="1120" cy="170" r="1.6"/>
+    <circle cx="1450" cy="200" r="2"/><circle cx="220" cy="220" r="1.5"/><circle cx="640" cy="210" r="1.8"/>
+    <circle cx="880" cy="250" r="1.4"/><circle cx="1380" cy="60" r="1.8"/><circle cx="60" cy="300" r="1.6"/>
+  </g>
+  <!-- Collines -->
+  <path d="M0 430 Q 260 350 520 420 T 1040 410 T 1600 430 V 600 H 0 Z" fill="#20506a" opacity="0.7"/>
+  <path d="M0 470 Q 300 410 640 465 T 1240 460 T 1600 475 V 600 H 0 Z" fill="#2a5d77" opacity="0.8"/>
+  <!-- Neige au sol -->
+  <path d="M0 500 Q 400 470 800 495 T 1600 490 V 600 H 0 Z" fill="#eef4f6"/>
+  <path d="M0 520 Q 400 495 800 515 T 1600 512 V 600 H 0 Z" fill="#ffffff"/>
+  <!-- Sapins -->
+  <g fill="#0e3b31">
+    <path d="M180 500 L 230 380 L 280 500 Z"/><path d="M192 440 L 230 350 L 268 440 Z"/><rect x="222" y="500" width="16" height="26" fill="#4a3524"/>
+    <path d="M1330 505 L 1385 370 L 1440 505 Z"/><path d="M1344 435 L 1385 340 L 1426 435 Z"/><rect x="1377" y="505" width="16" height="26" fill="#4a3524"/>
+    <path d="M1470 510 L 1510 420 L 1550 510 Z"/><rect x="1503" y="510" width="13" height="20" fill="#4a3524"/>
+  </g>
+  <g fill="#ffffff" opacity="0.85">
+    <path d="M230 380 L 252 434 L 208 434 Z"/><path d="M1385 370 L 1409 428 L 1361 428 Z"/>
+  </g>
+  <!-- Maison -->
+  <ellipse cx="800" cy="330" rx="330" ry="200" fill="url(#lueur)" opacity="0.35"/>
+  <rect x="620" y="330" width="360" height="180" fill="url(#mur)"/>
+  <path d="M590 335 L 800 210 L 1010 335 Z" fill="#123f36"/>
+  <path d="M590 335 L 800 210 L 1010 335 Z" fill="none" stroke="#ffffff" stroke-width="10" opacity="0.9"/>
+  <rect x="606" y="326" width="388" height="14" rx="7" fill="#ffffff" opacity="0.95"/>
+  <!-- Fenêtres chaudes -->
+  <g fill="#ffcf6e">
+    <rect x="660" y="365" width="70" height="60" rx="4"/>
+    <rect x="870" y="365" width="70" height="60" rx="4"/>
+  </g>
+  <g stroke="#8a6a2f" stroke-width="4" fill="none">
+    <path d="M695 365 V 425 M660 395 H 730"/><path d="M905 365 V 425 M870 395 H 940"/>
+  </g>
+  <!-- Porte -->
+  <rect x="775" y="400" width="52" height="110" rx="6" fill="#7a4a26"/>
+  <circle cx="816" cy="458" r="4" fill="#ffd98a"/>
+  <!-- Thermopompe murale -->
+  <g>
+    <rect x="985" y="360" width="120" height="52" rx="12" fill="#f8fafb" stroke="#c8d2d6" stroke-width="3"/>
+    <g stroke="#9fb2ba" stroke-width="3">
+      <path d="M998 374 H 1092"/><path d="M998 386 H 1092"/><path d="M998 398 H 1092"/>
+    </g>
+    <circle cx="1082" cy="386" r="0" fill="none"/>
+    <path d="M985 412 q 10 26 34 30" stroke="#bcd6de" stroke-width="4" fill="none"/>
+  </g>
+  <!-- Flocons statiques (la neige animée est ajoutée par JS) -->
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="420" cy="150" r="3"/><circle cx="700" cy="90" r="2.4"/><circle cx="1050" cy="140" r="3"/>
+    <circle cx="500" cy="260" r="2.2"/><circle cx="1200" cy="300" r="2.6"/><circle cx="300" cy="360" r="2.4"/>
+  </g>
+</svg>
